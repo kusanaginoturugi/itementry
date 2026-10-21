@@ -62,6 +62,10 @@
               <span class="me-1"></span>
               <span>Version</span>
             </button>
+            <% if signed_in? %>
+              <span><%= current_user_name %></span>
+              <%= button_to "サインアウト", session_path, method: :delete, class: "btn btn-sm btn-outline-light" %>
+            <% end %>
           </div>
         </div>
       </div>

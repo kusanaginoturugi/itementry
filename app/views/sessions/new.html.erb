@@ -1,0 +1,16 @@
+<% content_for :title, "サインイン" %>
+
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card">
+      <div class="card-body">
+        <h1 class="h4 mb-3">サインイン</h1>
+        <% if AuthentikClient.configured? %>
+          <%= link_to "Authentikでサインイン", authentik_login_path, class: "btn btn-primary" %>
+        <% else %>
+          <p class="mb-0 text-muted">Authentikサインインはまだ準備中です。</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

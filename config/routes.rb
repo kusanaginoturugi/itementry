@@ -6,6 +6,10 @@ Rails.application.routes.draw do
   end
   root "receipts#index"
 
+  resource :session, only: %i[ new destroy ]
+  get "auth/authentik", to: "sessions#authentik", as: :authentik_login
+  get "auth/callback", to: "sessions#callback", as: :authentik_callback
+
   resources :report_groups, only: %i[ index new create edit update ]
   resources :receipt_details do
     collection do

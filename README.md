@@ -48,6 +48,14 @@ bin/dev          # Rails サーバー起動
 
 商品コードの先頭1桁が item_type に対応している（例: コード `1xxx` → 種類1「護摩センター」）。
 
+## Authentik サインイン
+
+`AUTHENTIK_CLIENT_ID` と `AUTHENTIK_CLIENT_SECRET` が両方あると、`/up` 以外の全画面で Authentik (OIDC) サインインが必須になる。どちらか欠けていると従来どおり誰でも開ける。
+
+- Authentik 側: OAuth2/OpenID Provider (Confidential)、Redirect URI は `https://itementry.showway.biz/auth/callback`。使わせたい人だけをアプリケーションにバインドする。
+- 利用者テーブルは持たず、サインイン中の名前とメールアドレスをセッションに入れるだけ。権限の区別はない。
+- 本番はサーバの `/etc/itementry/authentik.env` に 2 つの値を書き、`itementry.service` の drop-in (`/etc/systemd/system/itementry.service.d/authentik.conf`) に `EnvironmentFile=/etc/itementry/authentik.env` を書いて `daemon-reload` → restart。
+
 ## テスト
 
 ```bash
