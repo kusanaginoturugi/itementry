@@ -56,6 +56,15 @@ bin/dev          # Rails サーバー起動
 - 利用者テーブルは持たず、サインイン中の名前とメールアドレスをセッションに入れるだけ。権限の区別はない。
 - 本番はサーバの `/etc/itementry/authentik.env` に 2 つの値を書き、`itementry.service` の drop-in (`/etc/systemd/system/itementry.service.d/authentik.conf`) に `EnvironmentFile=/etc/itementry/authentik.env` を書いて `daemon-reload` → restart。
 
+## デプロイ
+
+`main` への push で CI が全部通ると、`deploy` ジョブが本番へデプロイする。SSH ポートは公開していないので、runner は `tailscale/github-action` で tailnet に一時参加 (`tag:ci`) し、`admin@showway-t4g.tailb46b1.ts.net` の `65522` 番へ SSH して `scripts/deploy.sh` を実行する。構成は liberation と同じ。
+
+必要な GitHub Secrets:
+
+- `TS_OAUTH_CLIENT_ID` / `TS_OAUTH_SECRET`: Tailscale OAuth client (Auth Keys の Write、タグ `tag:ci`)
+- `EC2_SSH_KEY`: CI 専用 SSH 秘密鍵 (ed25519、コメント `itementry-ci`)。公開鍵はコンテナの `admin` の `~/.ssh/authorized_keys` に登録してある
+
 ## テスト
 
 ```bash

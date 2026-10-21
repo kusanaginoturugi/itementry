@@ -21,3 +21,10 @@
 - 確認済み: `bin/rails test`、`bin/rubocop`、`bin/brakeman`
 - 使える人は Authentik のアプリケーションのバインドで決まる。権限の区別はアプリ側にない。
 - 無効化したいときは drop-in を外して `daemon-reload` → `systemctl restart itementry.service`。
+
+## 追記: CI デプロイを Tailscale 経由に変更
+
+- 本番の公開 SSH ポートが閉じていて、`appleboy/ssh-action` の deploy が `dial tcp ... i/o timeout` で失敗していた。
+- liberation と同じく、`tailscale/github-action@v3` で tailnet に参加してから `admin@showway-t4g.tailb46b1.ts.net:65522` へ SSH する形にした。
+- Secrets は `TS_OAUTH_CLIENT_ID` / `TS_OAUTH_SECRET` (新規 OAuth client、`tag:ci`) と `EC2_SSH_KEY` (新規 ed25519、コメント `itementry-ci`)。
+- 旧 Secrets の `EC2_HOST` / `EC2_PORT` はもう使っていない。
