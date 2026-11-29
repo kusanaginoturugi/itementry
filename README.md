@@ -62,7 +62,7 @@ bin/dev          # Rails サーバー起動
 
 必要な GitHub Secrets:
 
-- `TS_OAUTH_CLIENT_ID` / `TS_OAUTH_SECRET`: Tailscale OAuth client (Auth Keys の Write、タグ `tag:ci`)
+- `TAILSCALE_AUTHKEY`: `tag:ci`・Reusable・Ephemeral の認証キーを、Tailnet Lock の署名ノードで `tailscale lock sign` したもの（summa・liberation・dedications と同じキー）。Keys 画面で作ったままの素のキーを入れると、runner は参加できても LOCKED OUT になり、ping と SSH がタイムアウトする。キーは最長 90 日で失効するので、期限前に作り直して署名し、全リポジトリをそろえて更新する
 - `EC2_SSH_KEY`: CI 専用 SSH 秘密鍵 (ed25519、コメント `itementry-ci`)。公開鍵はコンテナの `admin` の `~/.ssh/authorized_keys` に登録してある
 
 ## テスト
