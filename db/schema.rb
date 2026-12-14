@@ -21,15 +21,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_23_000000) do
 
   create_table "items", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.boolean "is_active", default: true, null: false
     t.boolean "is_variable_value", default: false, null: false
     t.text "item_code", default: "", null: false
     t.integer "item_type", default: 1, null: false
     t.text "name", null: false
     t.integer "refund", default: 0, null: false
-    t.integer "report_group_id"
     t.datetime "updated_at", null: false
     t.integer "value", null: false
+    t.integer "report_group_id"
+    t.boolean "is_active", default: true, null: false
     t.index ["item_code"], name: "index_items_on_item_code", unique: true
     t.index ["report_group_id"], name: "index_items_on_report_group_id"
   end
@@ -64,9 +64,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_23_000000) do
   end
 
   create_table "report_groups", force: :cascade do |t|
+    t.string "name", null: false
     t.string "code"
     t.datetime "created_at", null: false
-    t.string "name", null: false
     t.datetime "updated_at", null: false
   end
 
