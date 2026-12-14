@@ -71,6 +71,32 @@ class ReceiptDetailsControllerTest < ActionDispatch::IntegrationTest
     refute_includes option_values, books(:locked_book).id.to_s
   end
 
+  test "index sorts receipt names numerically" do
+    ReceiptDetail.delete_all
+    Receipt.delete_all
+
+    %w[10 2 1].each do |name|
+      receipt = Receipt.create!(name: name, book: books(:unclassified))
+      receipt.receipt_details.create!(
+        item: items(:one),
+        item_code: items(:one).item_code,
+        item_name: items(:one).name,
+        count: 1,
+        value: 100
+      )
+    end
+
+    get receipt_details_url(sort: "receipt_name", direction: "asc")
+    assert_response :success
+    names = css_select("tbody tr td:first-child").map { |td| td.text.strip }
+    assert_equal [ "1", "2", "10" ], names
+
+    get receipt_details_url(sort: "receipt_name", direction: "desc")
+    assert_response :success
+    names = css_select("tbody tr td:first-child").map { |td| td.text.strip }
+    assert_equal [ "10", "2", "1" ], names
+  end
+
   test "index can filter by item_name" do
     ReceiptDetail.delete_all
     Receipt.delete_all
@@ -115,8 +141,8 @@ class ReceiptDetailsControllerTest < ActionDispatch::IntegrationTest
     assert_match(/filename\*=UTF-8''receipt_details-%E6%9C%AA%E5%88%86%E9%A1%9E-\d{14}\.csv/, response.headers["Content-Disposition"])
 
     rows = CSV.parse(response.body, headers: true)
-    assert_equal [ "レシート名", "道具コード", "道具名", "個数", "単価", "小計" ], rows.headers
-    assert_equal [ "20", "10" ], rows.map { |row| row["レシート名"] }
+    assert_equal [ "レシート番号", "道具コード", "道具名", "個数", "単価", "小計" ], rows.headers
+    assert_equal [ "20", "10" ], rows.map { |row| row["レシート番号"] }
     assert_equal [ "200", "100" ], rows.map { |row| row["道具コード"] }
     assert_equal [ "金のこぎり", "金槌" ], rows.map { |row| row["道具名"] }
     assert_equal [ "2", "1" ], rows.map { |row| row["個数"] }

@@ -43,6 +43,25 @@ class ReceiptsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "3", total_kinds
   end
 
+  test "index sorts receipt names numerically" do
+    ReceiptDetail.delete_all
+    Receipt.delete_all
+
+    Receipt.create!(name: "10")
+    Receipt.create!(name: "2")
+    Receipt.create!(name: "1")
+
+    get receipts_url(sort: "name", direction: "asc")
+    assert_response :success
+    names = css_select("table tbody tr td:first-child").map { |td| td.text.strip }
+    assert_equal [ "1", "2", "10" ], names
+
+    get receipts_url(sort: "name", direction: "desc")
+    assert_response :success
+    names = css_select("table tbody tr td:first-child").map { |td| td.text.strip }
+    assert_equal [ "10", "2", "1" ], names
+  end
+
   test "index can sort by line count descending" do
     ReceiptDetail.delete_all
     Receipt.delete_all
@@ -114,8 +133,8 @@ class ReceiptsControllerTest < ActionDispatch::IntegrationTest
     assert_match(/filename\*=UTF-8''receipts-%E6%9C%AA%E5%88%86%E9%A1%9E-\d{14}\.csv/, response.headers["Content-Disposition"])
 
     rows = CSV.parse(response.body, headers: true)
-    assert_equal [ "レシート名", "行数", "金額" ], rows.headers
-    assert_equal [ "1", "2" ], rows.map { |row| row["レシート名"] }
+    assert_equal [ "レシート番号", "行数", "金額" ], rows.headers
+    assert_equal [ "1", "2" ], rows.map { |row| row["レシート番号"] }
     assert_equal [ "2", "1" ], rows.map { |row| row["行数"] }
     assert_equal [ "200", "300" ], rows.map { |row| row["金額"] }
   end

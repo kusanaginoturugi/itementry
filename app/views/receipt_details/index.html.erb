@@ -42,7 +42,7 @@
         <thead class="table-light">
           <tr>
             <th scope="col">
-              <%= link_to "レシート名", receipt_details_path(request.query_parameters.merge(sort: "receipt_name", direction: toggle_direction_for("receipt_name"))), class: "text-decoration-none" %>
+              <%= link_to "レシート番号", receipt_details_path(request.query_parameters.merge(sort: "receipt_name", direction: toggle_direction_for("receipt_name"))), class: "text-decoration-none" %>
             </th>
             <th scope="col">
               <%= link_to "道具コード", receipt_details_path(request.query_parameters.merge(sort: "item_code", direction: toggle_direction_for("item_code"))), class: "text-decoration-none" %>

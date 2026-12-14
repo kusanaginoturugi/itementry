@@ -130,13 +130,13 @@ class ReceiptsController < ApplicationController
       when "total_value"
         { total_value: sort_direction }
       else
-        { name: sort_direction }
+        Receipt.name_order_clause(sort_direction)
       end
     end
 
     def build_csv(receipts, line_counts_by_receipt)
       CSV.generate(headers: true) do |csv|
-        csv << [ "レシート名", "行数", "金額" ]
+        csv << [ "レシート番号", "行数", "金額" ]
         receipts.each do |receipt|
           csv << [
             receipt.name,

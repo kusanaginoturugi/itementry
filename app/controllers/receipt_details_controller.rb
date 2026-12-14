@@ -220,12 +220,16 @@ class ReceiptDetailsController < ApplicationController
     end
 
     def index_order_clause
-      "#{index_sort_column} #{index_sort_direction}"
+      if index_sort_column == "receipt_name"
+        Receipt.name_order_clause(index_sort_direction)
+      else
+        "#{index_sort_column} #{index_sort_direction}"
+      end
     end
 
     def build_index_csv(rows)
       CSV.generate(headers: true) do |csv|
-        csv << [ "レシート名", "道具コード", "道具名", "個数", "単価", "小計" ]
+        csv << [ "レシート番号", "道具コード", "道具名", "個数", "単価", "小計" ]
         rows.each do |row|
           csv << [
             row.receipt_name.presence || row.receipt_id,

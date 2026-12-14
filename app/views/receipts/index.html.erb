@@ -23,7 +23,7 @@
         <thead class="table-light">
           <tr>
             <th scope="col">
-              <%= link_to "レシート名", receipts_path(params.permit(:book_id).to_h.merge(sort: "name", direction: toggle_direction_for("name"))), class: "text-decoration-none" %>
+              <%= link_to "レシート番号", receipts_path(params.permit(:book_id).to_h.merge(sort: "name", direction: toggle_direction_for("name"))), class: "text-decoration-none" %>
             </th>
             <th scope="col" class="text-end">
               <%= link_to "登録行数", receipts_path(params.permit(:book_id).to_h.merge(sort: "line_count", direction: toggle_direction_for("line_count"))), class: "text-decoration-none" %>

@@ -47,5 +47,13 @@ class Receipt < ApplicationRecord
       last_value = scope.pluck(:name).filter { |name| name.to_s.match?(/\A\d+\z/) }.map(&:to_i).max.to_i
       (last_value + 1).to_s
     end
+
+    def name_order_clause(direction)
+      if direction.to_s == "asc"
+        Arel.sql("CAST(receipts.name AS INTEGER) ASC, receipts.name ASC")
+      else
+        Arel.sql("CAST(receipts.name AS INTEGER) DESC, receipts.name DESC")
+      end
+    end
   end
 end

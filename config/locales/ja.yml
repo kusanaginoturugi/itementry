@@ -19,7 +19,7 @@ ja:
               taken: "既存の番号が存在するため、保存できません"
         receipt:
           attributes:
-            name: レシート名
+            name: レシート番号
             total_count: 点数合計
             total_value: 金額合計
         receipt_detail:
@@ -52,6 +52,8 @@ ja:
         report_group: 入金報告グループ
         report_group_id: 入金報告グループ
         is_active: 状態
+      receipt:
+        name: レシート番号
       report_group:
         name: 名称
         code: コード
